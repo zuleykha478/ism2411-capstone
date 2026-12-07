@@ -16,3 +16,8 @@ python3 capstone_zuleykha.py
 ```
 
 Close each chart window to continue running the script.
+
+## AI Use Disclosure
+
+I used ChatGPT to help understand pandas and matplotlib syntax,
+including how to clean data and create charts.
