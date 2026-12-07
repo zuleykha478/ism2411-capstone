@@ -1,6 +1,6 @@
 # ISM2411 Capstone — Retail Sales Analysis
 
-Video: [Add your public YouTube link here]
+Video: [![Capstone video](https://img.youtube.com/vi/w7nmxYYfNJ8/0.jpg)](https://www.youtube.com/watch?v=w7nmxYYfNJ8)
 
 By Zuleykha Jafarzade
 
