@@ -1,3 +1,5 @@
+# AI USE: I used ChatGPT for Python syntax, cleaning, charts,
+# interpreting results.
 # Business questions:
 # 1. Which product categories bring in the most revenue?
 # 2. Are sales stronger in some months than others?
@@ -5,6 +7,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
+# 1. LOAD AND INSPECT
 df = pd.read_csv("data/capstone_retail.csv")
 
 print("Shape:", df.shape)
@@ -84,13 +87,16 @@ df["region"] = df["region"].fillna("Unknown")
 print("Regions after cleaning:")
 print(df["region"].value_counts())
 # Exclude zero-quantity rows from sales analysis.
+# 3. DERIVED COLUMNS
 sales = df[df["quantity_sold"] > 0].copy()
 
 # Calculate each order line's value.
 sales["revenue"] = sales["unit_price"] * sales["quantity_sold"]
 
+# 4. DESCRIPTIVE SUMMARY
 print("Rows in sales analysis:", len(sales))
 print(sales[["unit_price", "quantity_sold", "revenue"]].head())
+# 5. BUSINESS QUESTION 1
 print(sales.groupby("product_category")["revenue"].sum().sort_values(ascending=False))
 category_revenue = sales.groupby("product_category")["revenue"].sum().sort_values(ascending=False)
 category_revenue.plot(kind="bar", color="steelblue")
@@ -101,6 +107,7 @@ plt.tight_layout()
 plt.savefig("charts/category_revenue.png")
 plt.show()
 # Extract the month from each order date.
+# 6. BUSINESS QUESTION 2
 sales["month"] = sales["order_date"].dt.month
 
 print("First five order months:")
@@ -118,6 +125,7 @@ plt.tight_layout()
 plt.savefig("charts/monthly_revenue.png")
 plt.show()
 # Identify rows where the negative price represents a return.
+# 7. BUSINESS QUESTION 3
 sales["is_return"] = sales["unit_price"] < 0
 
 print("Return records:", sales["is_return"].sum())
@@ -133,7 +141,8 @@ plt.tight_layout()
 plt.savefig("charts/return_rates.png")
 plt.show()
 # Save the cleaned dataset for review.
+# 8. SAVE CLEAN DATA
 df.to_csv("data/clean_data.csv", index=False)
 
 print("Cleaned data saved.")
-# AI USE: Used ChatGPT for explanations, chart code, and report wording.
+
